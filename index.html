@@ -1,0 +1,44 @@
+<!-- CONTACT SECTION -->
+<section id="contact" class="section contact">
+  <div class="container">
+    <h2 class="reveal">Contact</h2>
+    <p class="reveal">
+      Reach out at
+      <a href="mailto:sathvikmm18@gmail.com">sathvikmm18@gmail.com</a>
+    </p>
+
+    <form 
+      id="contact-form"
+      class="contact-form reveal" 
+      action="https://formspree.io/f/mvzdarqn" 
+      method="POST"
+    >
+      <!-- Hidden Subject -->
+      <input type="hidden" name="_subject" value="New message from One Who Thinkz">
+
+      <label for="name">Name</label>
+      <input id="name" name="name" type="text" placeholder="Your name" required />
+
+      <label for="email">Email</label>
+      <input
+        id="email"
+        name="email"
+        type="email"
+        placeholder="Your email"
+        required
+      />
+
+      <label for="message">Message</label>
+      <textarea
+        id="message"
+        name="message"
+        rows="5"
+        placeholder="Share your thoughts"
+        required
+      ></textarea>
+
+      <button type="submit">Send Message</button>
+      <p class="form-feedback" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
