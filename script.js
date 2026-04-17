@@ -14,7 +14,6 @@ const revealObserver = new IntersectionObserver(
 
 reveals.forEach((el) => revealObserver.observe(el));
 
-// ✅ UPDATED FORM LOGIC
 const form = document.querySelector(".contact-form");
 const feedback = document.querySelector(".form-feedback");
 
@@ -22,33 +21,44 @@ if (form && feedback) {
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
 
-    const data = new FormData(form);
+    const submitButton = form.querySelector('button[type="submit"]');
+    const originalText = submitButton ? submitButton.textContent : "";
+
+    if (submitButton) {
+      submitButton.disabled = true;
+      submitButton.textContent = "Sending...";
+    }
+
+    feedback.textContent = "";
 
     try {
       const response = await fetch(form.action, {
         method: form.method,
-        body: data,
         headers: {
-          Accept: "application/json"
-        }
+          Accept: "application/json",
+        },
+        body: new FormData(form),
       });
 
       if (response.ok) {
-        feedback.textContent = "✅ Message sent successfully!";
-        feedback.style.color = "lightgreen";
+        feedback.textContent = "Message sent successfully. Thank you!";
         form.reset();
       } else {
-        feedback.textContent = "❌ Failed to send. Try again!";
-        feedback.style.color = "red";
+        feedback.textContent =
+          "Could not send right now. Please try again in a moment.";
       }
     } catch (error) {
-      feedback.textContent = "⚠️ Network error!";
-      feedback.style.color = "orange";
+      feedback.textContent =
+        "Network issue while sending. Please check your connection and retry.";
+    } finally {
+      if (submitButton) {
+        submitButton.disabled = false;
+        submitButton.textContent = originalText;
+      }
     }
   });
 }
 
-// Navbar logic unchanged
 const navLinks = document.querySelectorAll(".nav-links a");
 navLinks.forEach((link) => {
   link.addEventListener("click", () => {
